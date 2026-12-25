@@ -40,12 +40,12 @@
         <tr><td>Issue data read from Jira (key, summary, type, priority, labels, status history, assignee, dates)</td><td>Calculate remediation SLAs and reports</td><td>Read on demand; not copied outside Jira</td></tr>
         <tr><td>SLA result per issue (state, severity, due date, elapsed/remaining time)</td><td>JQL search and display</td><td>Jira issue property <code>vulnsla</code> in your Jira site</td></tr>
         <tr><td>Project SLA policies and calendars</td><td>Configuration</td><td>Atlassian Forge hosted storage</td></tr>
-        <tr><td>Risk Acceptance records and audit ledger (issue key, reason, justification, optional evidence link, Atlassian account IDs and display names of requester/approver, timestamps, expiry)</td><td>Exception governance and audit evidence</td><td>Atlassian Forge hosted storage</td></tr>
+        <tr><td>Risk Acceptance records and audit ledger (issue key, reason, justification, optional evidence link, opaque Atlassian <code>accountId</code> user references, timestamps, expiry)</td><td>Exception governance and audit evidence</td><td>Atlassian Forge hosted storage</td></tr>
         <tr><td>Deadline schedule index (issue keys, next check times, alert markers)</td><td>Timely alerts</td><td>Atlassian Forge hosted storage</td></tr>
         <tr><td>Alert comments</td><td>Notify assignees</td><td>As Jira comments in your site</td></tr>
       </tbody>
     </table>
-    <p>Personal data is limited to Atlassian account IDs and display names needed to attribute approvals and alerts.</p>
+    <p><strong>No personal profile data stored:</strong> The App does not copy or persist personal profile attributes (such as display names, email addresses, or avatars) in App storage. Only opaque Atlassian <code>accountId</code> references are stored to attribute Risk Acceptance actions, and user display names are resolved dynamically at runtime from Jira APIs.</p>
 
     <h2>3. Hosting and data residency</h2>
     <p>All App storage and compute are provided by Atlassian Forge. Data residency follows the configuration of your Atlassian host product as provided by Atlassian. Atlassian's own processing is governed by Atlassian's privacy policy and customer agreements.</p>
