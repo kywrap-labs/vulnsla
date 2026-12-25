@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VulnSLA Documentation — Vulnerability &amp; CVE Remediation SLAs for Jira</title>
+  <meta name="description" content="VulnSLA documentation: vulnerability and CVE remediation SLAs, Risk Acceptance governance and SOC 2 / ISO 27001 audit evidence for Jira Cloud. Runs on Atlassian." />
+  <link rel="icon" href="assets/logo-144.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <img src="assets/logo-144.png" alt="" />
+      <a class="brand" href="index.html">VulnSLA</a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Documentation</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>VulnSLA Documentation</h1>
+    <p class="lead">Vulnerability, CVE &amp; bug remediation SLAs with formal Risk Acceptance and tamper-evident audit evidence — inside Jira Software.</p>
+    <p><span class="badge">Runs on Atlassian</span> Zero external data egress. All processing and storage happen on Atlassian's Forge platform.</p>
+
+    <h2 id="quick-start">Quick start (5 minutes)</h2>
+    <ol>
+      <li><strong>Install</strong> VulnSLA from the Atlassian Marketplace on your Jira Cloud site.</li>
+      <li>Open your security or engineering project, go to <strong>Project settings → Apps → VulnSLA Policies &amp; Calendars</strong>.</li>
+      <li>Pick a <strong>compliance preset</strong>: SOC 2 / ISO 27001, PCI-DSS / FedRAMP, EU DORA or Engineering Bug SLA.</li>
+      <li>Click <strong>Backfill &amp; Index Existing Issues</strong> to calculate SLAs for your current work items.</li>
+      <li>Open any issue and use the <strong>VulnSLA — Remediation &amp; Risk SLA</strong> panel (via the issue's apps/actions menu).</li>
+    </ol>
+
+    <h2 id="presets">Compliance presets</h2>
+    <table>
+      <thead><tr><th scope="col">Preset</th><th scope="col">Critical</th><th scope="col">High</th><th scope="col">Medium</th><th scope="col">Low</th><th scope="col">Max risk exception</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">SOC 2 / ISO 27001</th><td>7 days</td><td>30 days</td><td>90 days</td><td>180 days</td><td>90 days</td></tr>
+        <tr><th scope="row">PCI-DSS / FedRAMP</th><td>48 hours</td><td>14 days</td><td>30 days</td><td>90 days</td><td>30 days</td></tr>
+        <tr><th scope="row">EU DORA</th><td>24 hours</td><td>7 days</td><td>30 days</td><td>90 days</td><td>30 days</td></tr>
+        <tr><th scope="row">Engineering Bug SLA</th><td>4 business hrs</td><td>16 business hrs</td><td>40 business hrs</td><td>80 business hrs</td><td>60 days</td></tr>
+      </tbody>
+    </table>
+    <p>Every target is editable per project. Presets are starting points based on common audit expectations — confirm targets against your own security policy.</p>
+
+    <h2 id="severity">How severity is detected</h2>
+    <p>VulnSLA maps each issue to Critical, High, Medium or Low in this order:</p>
+    <ol>
+      <li><strong>Labels</strong> (highest precedence): <code>cve-critical</code>, <code>cve-high</code>, <code>cve-medium</code>, <code>cve-low</code> (also <code>cvss-*</code> and <code>severity:*</code>).</li>
+      <li><strong>Jira Priority</strong>: Highest/Critical/Blocker → Critical, High/Major → High, Medium → Medium, Low/Lowest → Low.</li>
+      <li>Default: Medium.</li>
+    </ol>
+    <p>Scanner integrations (Snyk, Dependabot, Wiz, pentest imports) that add severity labels work automatically.</p>
+
+    <h2 id="calendars">Clocks, calendars and pauses</h2>
+    <ul>
+      <li><strong>24/7 clock</strong> for continuous deadlines (typical for critical CVEs).</li>
+      <li><strong>Business-hours clock</strong> using an IANA timezone (e.g. <code>America/New_York</code>), working days, hours and public holidays. Daylight saving time is handled automatically.</li>
+      <li><strong>Pause statuses</strong> (default: Waiting for Vendor, Blocked, On Hold) stop the clock; time is reconstructed from the issue's status history.</li>
+      <li><strong>Done statuses</strong> mark remediation complete (MET or BREACHED is frozen at that moment).</li>
+    </ul>
+
+    <h2 id="risk-acceptance">Risk Acceptance (exceptions)</h2>
+    <p>When a vulnerability cannot be fixed in time, record a formal exception from the issue panel:</p>
+    <ul>
+      <li><strong>Classification</strong>: Compensating control, False positive, Vendor patch pending, or Accepted business risk.</li>
+      <li><strong>Mandatory justification</strong> (min. 15 characters) and optional HTTPS evidence link.</li>
+      <li><strong>Mandatory expiry</strong>, capped by the project's maximum window. When it expires, SLA enforcement resumes automatically and the team is notified.</li>
+      <li><strong>Approval</strong>: Jira administrators, project administrators (configurable) or members of approver groups you define. Other users can request; approvers approve, revoke or cancel.</li>
+    </ul>
+    <p>Every approval, revocation and expiry is written to an append-only ledger shown in the audit report.</p>
+
+    <h2 id="workflow-gate">Workflow Remediation Gate (validator)</h2>
+    <p>Prevent vulnerabilities from being silently dismissed:</p>
+    <ol>
+      <li>Go to your project's <strong>workflow</strong> and edit the transition to your Done/Closed status.</li>
+      <li>Add a validator rule and choose <strong>VulnSLA — Remediation &amp; Risk Exception Gate</strong>.</li>
+      <li>Publish the workflow.</li>
+    </ol>
+    <p>Behaviour (toggle in project settings):</p>
+    <ul>
+      <li>Blocks closing an in-scope issue as <em>Won't Fix / Won't Do / Declined / Not a bug</em> unless an approved, unexpired Risk Acceptance exists.</li>
+      <li>Optional <strong>Strict Audit Gate</strong>: blocks closing a <em>breached</em> Critical/High issue without an approved exception.</li>
+    </ul>
+    <p class="note">The gate fails open (allows the transition) on unexpected errors or an inactive license, so your Jira workflows are never deadlocked.</p>
+
+    <h2 id="audit">Audit evidence report</h2>
+    <p>Open <strong>SLA &amp; Audit Evidence</strong> in the project's apps navigation to see:</p>
+    <ul>
+      <li>Overall SLA compliance, at-risk, breached and active exceptions.</li>
+      <li>On-time rate and mean time to remediate (MTTR) per severity.</li>
+      <li>Per-issue SLA register (sortable, filterable) and the Risk Acceptance ledger.</li>
+      <li><strong>Exports</strong>: SLA evidence CSV, Risk ledger CSV and printable PDF. Each export carries a SHA-256 digest computed in your browser so auditors can detect later edits.</li>
+    </ul>
+
+    <h2 id="jql">JQL search (no custom fields)</h2>
+    <table>
+      <thead><tr><th scope="col">Property</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>vulnSlaState</code></td><td><code>vulnSlaState in ("BREACHED", "AT_RISK")</code></td></tr>
+        <tr><td><code>vulnSlaSeverity</code></td><td><code>vulnSlaSeverity = "CRITICAL"</code></td></tr>
+        <tr><td><code>vulnSlaFramework</code></td><td><code>vulnSlaFramework = "SOC2_ISO27001"</code></td></tr>
+        <tr><td><code>vulnSlaBreached</code></td><td><code>vulnSlaBreached = "true"</code></td></tr>
+        <tr><td><code>vulnSlaRiskAccepted</code></td><td><code>vulnSlaRiskAccepted = "true"</code></td></tr>
+        <tr><td><code>vulnSlaDueDate</code></td><td><code>vulnSlaDueDate &lt;= "2027-01-31"</code></td></tr>
+        <tr><td><code>vulnSlaRemainingMinutes</code></td><td><code>vulnSlaRemainingMinutes &lt; 1440</code></td></tr>
+      </tbody>
+    </table>
+    <p>States: <code>ON_TRACK</code>, <code>AT_RISK</code>, <code>BREACHED</code>, <code>PAUSED</code>, <code>RISK_ACCEPTED</code>, <code>MET</code>, <code>NOT_APPLICABLE</code>.</p>
+
+    <h2 id="alerts">Alerts</h2>
+    <p>VulnSLA checks upcoming deadlines every 5 minutes and posts one comment (mentioning the assignee and optional security lead) when an issue reaches the early-warning threshold, breaches, or when a Risk Acceptance expires. Each alert fires once per deadline.</p>
+
+    <h2 id="dashboard">Dashboard widget</h2>
+    <p>Add <strong>VulnSLA — At-Risk &amp; Breached Queue</strong> to any Jira dashboard to see the most urgent items across projects you can access.</p>
+
+    <h2 id="permissions">Permissions requested</h2>
+    <table>
+      <thead><tr><th scope="col">Scope</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><td><code>read:jira-work</code></td><td>Read issues, status history and search results to calculate SLAs.</td></tr>
+        <tr><td><code>write:jira-work</code></td><td>Store the SLA result as an issue property (for JQL) and post alert comments.</td></tr>
+        <tr><td><code>read:jira-user</code></td><td>Check the current user's permissions and groups for exception approvals.</td></tr>
+        <tr><td><code>storage:app</code></td><td>Store project policies, exceptions and the audit ledger in Atlassian-hosted Forge storage.</td></tr>
+      </tbody>
+    </table>
+    <p>VulnSLA declares no external network access. See the <a href="privacy.html">Privacy Policy</a>.</p>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>Does VulnSLA need Jira Service Management?</h3>
+    <p>No. It is built for Jira Software projects (it also works in other Jira project types).</p>
+    <h3>Does any data leave Atlassian?</h3>
+    <p>No. VulnSLA runs entirely on Atlassian Forge with no external egress.</p>
+    <h3>What happens to existing issues?</h3>
+    <p>Run <em>Backfill &amp; Index Existing Issues</em> from project settings. New and updated issues are evaluated automatically.</p>
+    <h3>Can I change the targets?</h3>
+    <p>Yes. Edit hours and clock mode per severity; the policy becomes <em>Custom</em>.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">VulnSLA by Kywrap Labs · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
+  </footer>
+</body>
+</html>
