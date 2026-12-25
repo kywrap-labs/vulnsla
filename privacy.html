@@ -48,7 +48,18 @@
     <p><strong>No personal profile data stored:</strong> The App does not copy or persist personal profile attributes (such as display names, email addresses, or avatars) in App storage. Only opaque Atlassian <code>accountId</code> references are stored to attribute Risk Acceptance actions, and user display names are resolved dynamically at runtime from Jira APIs.</p>
 
     <h2>3. Hosting and data residency</h2>
-    <p>All App storage and compute are provided by Atlassian Forge. Data residency follows the configuration of your Atlassian host product as provided by Atlassian. Atlassian's own processing is governed by Atlassian's privacy policy and customer agreements.</p>
+    <p>All App storage and compute are provided by Atlassian Forge. Data residency follows the configuration of your Atlassian host product across all Forge-supported regions (including US, EU, AU, DE, SG, CA, GB, JP, IN, KR, and CH), including automatic data residency migration handled by Atlassian Forge.</p>
+    <ul>
+      <li><strong>In-scope End-User Data (pinned to your host product region):</strong>
+        <ul>
+          <li>Project SLA policy and working calendar configurations (Forge Key-Value Storage)</li>
+          <li>Risk Acceptance exception records, justifications, and audit ledger entries (Forge Key-Value Storage)</li>
+          <li>Computed issue SLA status properties and active deadline schedule indices (Jira Issue Entity Properties and Forge Key-Value Storage)</li>
+        </ul>
+      </li>
+      <li><strong>Out-of-scope End-User Data:</strong> None stored independently by the App (transient Forge runtime execution logs managed by the Atlassian Forge platform follow Atlassian's platform data residency policy).</li>
+    </ul>
+    <p>Atlassian's own processing is governed by Atlassian's privacy policy and customer agreements.</p>
 
     <h2>4. Sharing</h2>
     <p>We do not share App data with third parties. The App makes no requests to servers outside Atlassian.</p>
